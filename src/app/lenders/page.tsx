@@ -7,6 +7,9 @@ export const metadata = {
     title: "Best DSCR Lenders of 2025 | Top DSCR Loan Lenders Comparison",
     description: "Find and compare the best DSCR loan lenders nationwide. Review LTV, credit score requirements, and closing speeds for top-rated DSCR lenders.",
     keywords: "best dscr lenders, dscr loan lenders, top dscr lenders, dscr loan lender directory",
+    alternates: {
+        canonical: '/lenders',
+    },
 };
 
 export default function LendersPage() {

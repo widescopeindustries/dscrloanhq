@@ -13,9 +13,27 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "dscrloanhq | The Ultimate DSCR Loan Education & Information Hub",
+  metadataBase: new URL('https://www.dscrloanhq.com'),
+  title: {
+    default: "dscrloanhq | The Ultimate DSCR Loan Education & Information Hub",
+    template: "%s | DSCR Loan HQ"
+  },
   description: "Learn everything about DSCR loans, requirements, and rates. Use our interactive DSCR calculator to analyze your real estate investment portfolio today.",
   keywords: "dscr loan, debt service coverage ratio, dscr calculator, real estate investment education, investment property loans hub",
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
 };
 
 export default function RootLayout({

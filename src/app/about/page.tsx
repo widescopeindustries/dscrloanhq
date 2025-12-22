@@ -5,6 +5,9 @@ export const metadata = {
     title: 'About Us - Veteran-Owned | DSCR Loan HQ',
     description: 'DSCR Loan HQ is a veteran-owned platform helping real estate investors find trusted DSCR lenders. Learn about our mission of integrity and service.',
     keywords: ['about dscr loan hq', 'veteran owned dscr', 'dscr lender directory'],
+    alternates: {
+        canonical: '/about',
+    },
 };
 
 export default function AboutPage() {
