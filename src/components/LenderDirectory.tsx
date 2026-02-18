@@ -1,4 +1,7 @@
+'use client';
+
 import React from 'react';
+import { useLeadCapture } from '@/context/LeadCaptureContext';
 
 const lenders = [
     {
@@ -9,7 +12,7 @@ const lenders = [
         speed: "14 Days",
         rating: 4.9,
         features: ["'EasyRent' Specialized Program", "No DTI Required", "Closing in as little as 48hrs"],
-        link: "#",
+        link: "https://www.easystreetcap.com",
         tag: "Best for Real Estate Agents"
     },
     {
@@ -20,7 +23,7 @@ const lenders = [
         speed: "10-14 Days",
         rating: 4.8,
         features: ["Fully Digital Process", "Partner Dashboard Tracking", "Business Purpose Specialized"],
-        link: "#",
+        link: "https://beeline.com",
         tag: "Fastest Digital Experience"
     },
     {
@@ -31,7 +34,7 @@ const lenders = [
         speed: "5-7 Days",
         rating: 4.8,
         features: ["Instant Proof of Funds", "Flip to Rent Options", "No Appraisal (Selective)"],
-        link: "#",
+        link: "https://newsilver.com",
         tag: "Best for Speed & Tech"
     },
     {
@@ -42,7 +45,7 @@ const lenders = [
         speed: "21 Days",
         rating: 4.7,
         features: ["Lower FICO Friendly", "Long-Term Rental Focus", "National Footprint"],
-        link: "#",
+        link: "https://rcncapital.com",
         tag: "Most Established"
     },
     {
@@ -53,18 +56,20 @@ const lenders = [
         speed: "14-21 Days",
         rating: 4.6,
         features: ["Fix & Flip Hybrid", "Bridge to DSCR", "Personalized Underwriting"],
-        link: "#",
+        link: null,
         tag: "Best for Bridge Loans"
     }
 ];
 
 export default function LenderDirectory() {
+    const { openModal } = useLeadCapture();
+
     return (
         <div className="section-padding">
             <div className="container">
                 <div style={{ marginBottom: '3rem' }}>
                     <h2 style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>Top DSCR Lenders of 2025</h2>
-                    <p style={{ color: 'var(--muted)' }}>We've analyzed 50+ lenders to find the best rates and requirements for real estate investors.</p>
+                    <p style={{ color: 'var(--muted)' }}>We&apos;ve analyzed 50+ lenders to find the best rates and requirements for real estate investors.</p>
                 </div>
 
                 <div style={{ display: 'grid', gap: '1.5rem' }}>
@@ -111,7 +116,25 @@ export default function LenderDirectory() {
                             </div>
 
                             <div style={{ textAlign: 'right' }}>
-                                <button className="btn btn-primary" style={{ width: '100%', fontSize: '0.875rem' }}>See Requirements</button>
+                                {l.link ? (
+                                    <a
+                                        href={l.link}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="btn btn-primary"
+                                        style={{ width: '100%', fontSize: '0.875rem', display: 'block', textAlign: 'center', textDecoration: 'none' }}
+                                    >
+                                        See Requirements
+                                    </a>
+                                ) : (
+                                    <button
+                                        className="btn btn-primary"
+                                        style={{ width: '100%', fontSize: '0.875rem' }}
+                                        onClick={openModal}
+                                    >
+                                        See Requirements
+                                    </button>
+                                )}
                             </div>
                         </div>
                     ))}

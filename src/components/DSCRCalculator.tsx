@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { useLeadCapture } from '@/context/LeadCaptureContext';
 
 export default function DSCRCalculator() {
     const [rent, setRent] = useState<number>(2500);
@@ -9,6 +10,7 @@ export default function DSCRCalculator() {
     const [insurance, setInsurance] = useState<number>(100);
     const [hoa, setHoa] = useState<number>(0);
     const [dscr, setDscr] = useState<number>(0);
+    const { openModal } = useLeadCapture();
 
     useEffect(() => {
         const totalDebt = mortgage + taxes + insurance + hoa;
@@ -96,7 +98,11 @@ export default function DSCRCalculator() {
                 <p style={{ fontWeight: '600', marginTop: '0.5rem', color: getStatusColor() }}>{getStatusMessage()}</p>
             </div>
 
-            <button className="btn btn-secondary" style={{ width: '100%', marginTop: '1.5rem' }}>
+            <button
+                className="btn btn-secondary"
+                style={{ width: '100%', marginTop: '1.5rem' }}
+                onClick={openModal}
+            >
                 Compare Best Matching Lenders
             </button>
         </div>

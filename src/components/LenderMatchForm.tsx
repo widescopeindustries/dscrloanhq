@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useLeadCapture } from '@/context/LeadCaptureContext';
 
 export default function LenderMatchForm() {
     const [step, setStep] = useState(1);
@@ -11,6 +12,7 @@ export default function LenderMatchForm() {
         state: '',
         email: ''
     });
+    const { openModal } = useLeadCapture();
 
     const nextStep = () => setStep(step + 1);
 
@@ -96,7 +98,7 @@ export default function LenderMatchForm() {
                             fontSize: '1rem'
                         }}
                     />
-                    <button className="btn btn-secondary" style={{ width: '100%', padding: '1rem' }}>
+                    <button className="btn btn-secondary" style={{ width: '100%', padding: '1rem' }} onClick={openModal}>
                         Show My Matches →
                     </button>
                     <p style={{ fontSize: '0.65rem', color: 'var(--muted)', marginTop: '1rem' }}>

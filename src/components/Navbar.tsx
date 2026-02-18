@@ -1,6 +1,11 @@
+'use client';
+
 import React from 'react';
+import { useLeadCapture } from '@/context/LeadCaptureContext';
 
 export default function Navbar() {
+    const { openModal } = useLeadCapture();
+
     return (
         <nav style={{
             position: 'fixed',
@@ -21,7 +26,7 @@ export default function Navbar() {
                     <a href="/#calculator" style={{ fontWeight: '600' }}>Calculator</a>
                     <a href="/lenders" style={{ fontWeight: '600' }}>Lenders</a>
                     <a href="/about" style={{ fontWeight: '600' }}>About</a>
-                    <button className="btn btn-primary" style={{ padding: '0.5rem 1rem' }}>Get Started</button>
+                    <button className="btn btn-primary" style={{ padding: '0.5rem 1rem' }} onClick={openModal}>Get Started</button>
                 </div>
             </div>
         </nav>

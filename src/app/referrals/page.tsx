@@ -1,11 +1,10 @@
+'use client';
+
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { useLeadCapture } from '@/context/LeadCaptureContext';
 
-export const metadata = {
-    title: "DSCR Loan Referral Programs | Earn Up to $2,000 Per Closing",
-    description: "Compare the best DSCR loan referral programs for real estate agents and brokers. Earn high commissions by referring investment property deals to top lenders.",
-    keywords: "dscr referral program, dscr loan referral, real estate affiliate program, lender referral fees",
-};
+// Note: metadata must be in a server component; moved to layout if needed
 
 const programs = [
     {
@@ -14,7 +13,8 @@ const programs = [
         type: "Flat Fee",
         bestFor: "High Payouts",
         description: "Offers a robust referral program covering DSCR, fix and flip, and bridge loans. Known for one of the highest flat-fee structures in the industry.",
-        features: ["Fast Approval", "Multiple Loan Products", "Dedicated Support"]
+        features: ["Fast Approval", "Multiple Loan Products", "Dedicated Support"],
+        link: null,
     },
     {
         name: "Beeline Loans",
@@ -22,7 +22,8 @@ const programs = [
         type: "Flat Fee",
         bestFor: "Transparency",
         description: "Their Realtor Program pays a consistent flat fee for closed DSCR or business loans. Real-time activity tracking via a partner dashboard.",
-        features: ["Partner Dashboard", "Activity Tracking", "Simple Sign-up"]
+        features: ["Partner Dashboard", "Activity Tracking", "Simple Sign-up"],
+        link: "https://beeline.com",
     },
     {
         name: "Easy Street Capital",
@@ -30,7 +31,8 @@ const programs = [
         type: "Basis Points",
         bestFor: "Real Estate Agents",
         description: "Specifically designed for agents and partners to refer clients for 'EasyRent' DSCR loans. Pays on every new borrower's first closed loan.",
-        features: ["Specific Agent Program", "Tiered Incentives", "Large Deal Support"]
+        features: ["Specific Agent Program", "Tiered Incentives", "Large Deal Support"],
+        link: "https://www.easystreetcap.com",
     },
     {
         name: "New Silver",
@@ -38,7 +40,8 @@ const programs = [
         type: "Hybrid",
         bestFor: "Volume Partners",
         description: "A unique affiliate program that pays $50 per completed loan application plus 50 basis points on the final closed loan sale.",
-        features: ["Lead Compensation", "Closing Commission", "Marketing Tools"]
+        features: ["Lead Compensation", "Closing Commission", "Marketing Tools"],
+        link: "https://newsilver.com",
     },
     {
         name: "RCN Capital",
@@ -46,11 +49,14 @@ const programs = [
         type: "Broker Program",
         bestFor: "Brokers",
         description: "Provides a professional broker referral program that includes their long-term DSCR loan options and short-term bridge financing.",
-        features: ["Wholesale Rates", "Broker Portal", "National Footprint"]
+        features: ["Wholesale Rates", "Broker Portal", "National Footprint"],
+        link: "https://rcncapital.com",
     }
 ];
 
 export default function ReferralsPage() {
+    const { openModal } = useLeadCapture();
+
     return (
         <main>
             <Navbar />
@@ -86,8 +92,8 @@ export default function ReferralsPage() {
                         Incentivize your business by partnering with top-tier private lenders. Earn up to $2,000 per closed loan while helping your clients secure easier financing.
                     </p>
                     <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
-                        <button className="btn btn-primary" style={{ padding: '1rem 2rem' }}>Compare Programs</button>
-                        <button className="btn btn-outline" style={{ padding: '1rem 2rem', color: 'white', borderColor: 'white' }}>How it Works</button>
+                        <button className="btn btn-primary" style={{ padding: '1rem 2rem' }} onClick={openModal}>Compare Programs</button>
+                        <button className="btn btn-outline" style={{ padding: '1rem 2rem', color: 'white', borderColor: 'white' }} onClick={openModal}>How it Works</button>
                     </div>
                 </div>
             </section>
@@ -164,7 +170,25 @@ export default function ReferralsPage() {
                                 </div>
 
                                 <div style={{ textAlign: 'right' }}>
-                                    <button className="btn btn-primary" style={{ width: '100%', fontSize: '0.875rem' }}>Join Program</button>
+                                    {prog.link ? (
+                                        <a
+                                            href={prog.link}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="btn btn-primary"
+                                            style={{ width: '100%', fontSize: '0.875rem', display: 'block', textAlign: 'center', textDecoration: 'none' }}
+                                        >
+                                            Join Program
+                                        </a>
+                                    ) : (
+                                        <button
+                                            className="btn btn-primary"
+                                            style={{ width: '100%', fontSize: '0.875rem' }}
+                                            onClick={openModal}
+                                        >
+                                            Join Program
+                                        </button>
+                                    )}
                                 </div>
                             </div>
                         ))}
@@ -182,7 +206,7 @@ export default function ReferralsPage() {
                         <div style={{ textAlign: 'center' }}>
                             <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'var(--primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', fontWeight: '800', margin: '0 auto 1.5rem auto' }}>1</div>
                             <h3>Apply to Program</h3>
-                            <p style={{ color: 'var(--muted)' }}>Register as a partner on the lender's official portal. Most programs require you to be a licensed agent or real estate professional.</p>
+                            <p style={{ color: 'var(--muted)' }}>Register as a partner on the lender&apos;s official portal. Most programs require you to be a licensed agent or real estate professional.</p>
                         </div>
                         <div style={{ textAlign: 'center' }}>
                             <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'var(--secondary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', fontWeight: '800', margin: '0 auto 1.5rem auto' }}>2</div>
