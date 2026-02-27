@@ -46,7 +46,12 @@ export default function Footer() {
                     <p style={{ maxWidth: '900px', margin: '0 auto' }}>
                         dscrloanhq is an independent information and education resource. We are NOT a lender, mortgage broker, or financial advisor. We do not originate loans, make credit decisions, or provide financial advice. All information provided is for educational purposes only. Loan rates, terms, and requirements vary by lender and are subject to change without notice. Always consult with a licensed professional before making financial decisions.
                     </p>
-                    <div style={{ marginTop: '2rem', opacity: 0.5 }}>
+                    <div style={{ marginTop: '2rem', padding: '1rem 0', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+                        <p style={{ color: '#d4a017', fontWeight: '600', fontSize: '0.85rem', marginBottom: '0.5rem' }}>
+                            🇺🇸 A Widescope Industries LLC Company — SDVOSB Certified | Service-Disabled Veteran-Owned Small Business
+                        </p>
+                    </div>
+                    <div style={{ marginTop: '1rem', opacity: 0.5 }}>
                         © 2025 dscrloanhq. All rights reserved. Not affiliated with any government agency.
                     </div>
                 </div>
