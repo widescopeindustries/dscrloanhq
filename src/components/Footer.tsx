@@ -50,6 +50,11 @@ export default function Footer() {
                         <p style={{ color: '#d4a017', fontWeight: '600', fontSize: '0.85rem', marginBottom: '0.5rem' }}>
                             🇺🇸 A Widescope Industries LLC Company — SDVOSB Certified | Service-Disabled Veteran-Owned Small Business
                         </p>
+                        <div style={{ marginTop: '0.75rem' }}>
+                            <a href="https://www.veteranownedbusiness.com" target="_blank" rel="noopener noreferrer">
+                                <img src="https://www.veteranownedbusiness.com/images/banner_links/SDVOSB-Member-Badge-Horizontal.jpg" alt="Veteran Owned Business Directory, Get your free listing, now!" style={{ maxWidth: '200px', height: 'auto' }} />
+                            </a>
+                        </div>
                     </div>
                     <div style={{ marginTop: '1rem', opacity: 0.5 }}>
                         © 2025 dscrloanhq. All rights reserved. Not affiliated with any government agency.
